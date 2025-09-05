@@ -1,9 +1,9 @@
-package com.github.fakumawah.elasticsearchsbb.services
+package ch.sbb.elasticsearch.services
 
+import ch.sbb.elasticsearch.MyBundle
 import com.intellij.openapi.components.Service
 import com.intellij.openapi.diagnostic.thisLogger
 import com.intellij.openapi.project.Project
-import com.github.fakumawah.elasticsearchsbb.MyBundle
 
 @Service(Service.Level.PROJECT)
 class MyProjectService(project: Project) {

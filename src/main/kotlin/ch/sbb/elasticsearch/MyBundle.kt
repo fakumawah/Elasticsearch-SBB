@@ -1,4 +1,4 @@
-package com.github.fakumawah.elasticsearchsbb
+package ch.sbb.elasticsearch
 
 import com.intellij.DynamicBundle
 import org.jetbrains.annotations.NonNls

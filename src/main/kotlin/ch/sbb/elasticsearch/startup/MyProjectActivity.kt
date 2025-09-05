@@ -1,4 +1,4 @@
-package com.github.fakumawah.elasticsearchsbb.startup
+package ch.sbb.elasticsearch.startup
 
 import com.intellij.openapi.diagnostic.thisLogger
 import com.intellij.openapi.project.Project

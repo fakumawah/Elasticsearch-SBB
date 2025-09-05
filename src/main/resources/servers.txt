@@ -1,0 +1,2 @@
+https://api.timo03t.sbb-aws-test.net:6443
+https://api.timo03p.sbb-aws.net:6443

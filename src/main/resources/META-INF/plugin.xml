@@ -1,6 +1,6 @@
 <!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
 <idea-plugin>
-    <id>com.github.fakumawah.elasticsearchsbb</id>
+    <id>ch.sbb.elasticsearch</id>
     <name>Elasticsearch-SBB</name>
     <vendor>fakumawah</vendor>
 
@@ -9,7 +9,21 @@
     <resource-bundle>messages.MyBundle</resource-bundle>
 
     <extensions defaultExtensionNs="com.intellij">
-        <toolWindow factoryClass="com.github.fakumawah.elasticsearchsbb.toolWindow.MyToolWindowFactory" id="MyToolWindow"/>
-        <postStartupActivity implementation="com.github.fakumawah.elasticsearchsbb.startup.MyProjectActivity" />
+        <toolWindow factoryClass="ch.sbb.elasticsearch.toolWindow.MyToolWindowFactory" id="MyToolWindow"/>
+        <postStartupActivity implementation="ch.sbb.elasticsearch.startup.MyProjectActivity" />
+        <projectService
+                serviceInterface="ch.sbb.elasticsearch.services.ElasticsearchService"
+                serviceImplementation="ch.sbb.elasticsearch.services.ElasticsearchService"
+        />
     </extensions>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="ElasticsearchResults" anchor="bottom" factoryClass="ch.sbb.elasticsearch.toolWindow.ElasticsearchResultsToolWindowFactory"/>
+    </extensions>
+
+    <actions>
+        <action id="ElasticsearchAction" class="ch.sbb.elasticsearch.action.ElasticsearchAction" text="Search Elasticsearch">
+            <add-to-group group-id="HelpMenu" anchor="first"/>
+        </action>
+    </actions>
 </idea-plugin>

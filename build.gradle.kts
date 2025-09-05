@@ -9,6 +9,7 @@ plugins {
     alias(libs.plugins.changelog) // Gradle Changelog Plugin
     alias(libs.plugins.qodana) // Gradle Qodana Plugin
     alias(libs.plugins.kover) // Gradle Kover Plugin
+    application
 }
 
 group = providers.gradleProperty("pluginGroup").get()
@@ -18,6 +19,10 @@ version = providers.gradleProperty("pluginVersion").get()
 kotlin {
     jvmToolchain(21)
 }
+
+//application {
+//    mainClass.set("ch.sbb.elasticsearch.services.MainKt")
+//}
 
 // Configure project's dependencies
 repositories {
@@ -31,6 +36,10 @@ repositories {
 
 // Dependencies are managed with Gradle version catalog - read more: https://docs.gradle.org/current/userguide/platforms.html#sub:version-catalog
 dependencies {
+    implementation("org.elasticsearch.client:elasticsearch-rest-high-level-client:7.17.20")
+    implementation(kotlin("stdlib"))
+    implementation("net.java.dev.jna:jna:5.13.0")
+
     testImplementation(libs.junit)
     testImplementation(libs.opentest4j)
 
