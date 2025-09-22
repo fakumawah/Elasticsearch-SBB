@@ -38,7 +38,7 @@ repositories {
 dependencies {
     implementation("org.elasticsearch.client:elasticsearch-rest-high-level-client:7.17.20")
     implementation(kotlin("stdlib"))
-    implementation("net.java.dev.jna:jna:5.13.0")
+    implementation("net.java.dev.jna:jna:5.18.0")
 
     testImplementation(libs.junit)
     testImplementation(libs.opentest4j)
